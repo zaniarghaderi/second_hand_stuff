@@ -83,6 +83,14 @@
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3">
+                <!-- دکمه مدیریت دسته‌بندی‌ها -->
+                <button onclick="openCategoriesModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer" title="مدیریت دسته‌بندی‌ها">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                    <span class="hidden md:inline">دسته‌بندی‌ها</span>
+                </button>
+
                 <!-- دکمه ورودی CSV -->
                 <button onclick="openImportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer" title="بارگذاری فایل CSV">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -297,7 +305,10 @@
                 <!-- دسته‌بندی و وضعیت کالا -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="itemCategory" class="block text-sm font-semibold text-slate-700 mb-1.5">دسته‌بندی</label>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="itemCategory" class="block text-sm font-semibold text-slate-700">دسته‌بندی</label>
+                            <button type="button" onclick="openCategoriesModal()" class="text-xs text-brand-600 hover:text-brand-700 font-medium cursor-pointer">+ ویرایش</button>
+                        </div>
                         <select id="itemCategory" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
                             <option value="لوازم خانه">لوازم خانه</option>
                             <option value="الکترونیک">الکترونیک</option>
@@ -493,6 +504,43 @@
         </div>
     </div>
 
+    <!-- ==================== مودال مدیریت دسته‌بندی‌ها ==================== -->
+    <div id="categoriesModal" class="hidden fixed inset-0 z-[55] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col animate-fade-in">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-800">مدیریت دسته‌بندی‌ها</h3>
+                <button onclick="closeCategoriesModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 overflow-y-auto flex-1">
+                <!-- فرم افزودن دسته‌بندی جدید -->
+                <form onsubmit="handleAddCategory(event)" class="flex gap-2">
+                    <input type="text" id="newCategoryInput" placeholder="نام دسته‌بندی جدید..." class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                    <button type="submit" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl transition cursor-pointer whitespace-nowrap">
+                        افزودن
+                    </button>
+                </form>
+
+                <p class="text-xs text-slate-500">با تغییر نام یک دسته‌بندی، تمام وسایلِ دارای آن دسته نیز به صورت خودکار به‌روزرسانی می‌شوند.</p>
+
+                <!-- لیست دسته‌بندی‌ها -->
+                <ul id="categoriesList" class="space-y-2">
+                    <!-- آیتم‌ها به صورت داینامیک رندر می‌شوند -->
+                </ul>
+            </div>
+
+            <div class="px-6 py-3 border-t border-slate-100 bg-slate-50/50 rounded-b-3xl">
+                <button onclick="closeCategoriesModal()" class="w-full py-2.5 text-sm font-medium text-slate-600 bg-slate-200/70 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+                    بستن
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- کانتینر پیام‌های Toast -->
     <div id="toastContainer" class="fixed bottom-5 left-5 z-[70] flex flex-col gap-2"></div>
 
@@ -503,10 +551,13 @@
         const DB_NAME = 'SecondHandInventoryDB';
         const DB_VERSION = 1;
         const STORE_NAME = 'items';
+        const CATEGORIES_KEY = 'inventory_custom_categories';
+        const DEFAULT_CATEGORIES = ['لوازم خانه', 'الکترونیک', 'لباس', 'کتاب', 'مبلمان', 'متفرقه'];
 
         let db = null;
         let allItems = [];
         let filteredItems = [];
+        let categories = [];
         let currentImageBase64 = '';
         let itemToDeleteId = null;
 
@@ -587,6 +638,7 @@
         ========================================================= */
         window.addEventListener('DOMContentLoaded', async () => {
             try {
+                loadCategories();
                 await initDB();
                 await loadAndRender();
                 setupDragAndDrop();
@@ -594,6 +646,149 @@
                 console.error(err);
             }
         });
+
+        /* =========================================================
+           مدیریت دسته‌بندی‌ها (افزودن، ویرایش، حذف)
+        ========================================================= */
+        function loadCategories() {
+            try {
+                const saved = localStorage.getItem(CATEGORIES_KEY);
+                categories = saved ? JSON.parse(saved) : [...DEFAULT_CATEGORIES];
+                if (!Array.isArray(categories) || categories.length === 0) {
+                    categories = [...DEFAULT_CATEGORIES];
+                }
+            } catch {
+                categories = [...DEFAULT_CATEGORIES];
+            }
+            renderCategorySelects();
+        }
+
+        function saveCategories() {
+            localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
+            renderCategorySelects();
+        }
+
+        function renderCategorySelects() {
+            const filterSelect = document.getElementById('categoryFilter');
+            const formSelect = document.getElementById('itemCategory');
+            const currentFilterVal = filterSelect ? filterSelect.value : 'all';
+            const currentFormVal = formSelect ? formSelect.value : '';
+
+            if (filterSelect) {
+                filterSelect.innerHTML = `<option value="all">همه دسته‌بندی‌ها</option>` +
+                    categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+                filterSelect.value = categories.includes(currentFilterVal) ? currentFilterVal : 'all';
+            }
+
+            if (formSelect) {
+                formSelect.innerHTML = categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+                if (categories.includes(currentFormVal)) {
+                    formSelect.value = currentFormVal;
+                }
+            }
+        }
+
+        function openCategoriesModal() {
+            document.getElementById('newCategoryInput').value = '';
+            renderCategoriesList();
+            document.getElementById('categoriesModal').classList.remove('hidden');
+        }
+
+        function closeCategoriesModal() {
+            document.getElementById('categoriesModal').classList.add('hidden');
+        }
+
+        function renderCategoriesList() {
+            const listEl = document.getElementById('categoriesList');
+            listEl.innerHTML = categories.map((cat, idx) => `
+                <li class="flex items-center gap-2 p-2.5 bg-slate-50 border border-slate-200/80 rounded-xl">
+                    <input type="text" id="catEditInput_${idx}" value="${escapeHtml(cat)}" class="flex-1 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <button type="button" onclick="renameCategory(${idx})" title="ذخیره تغییر نام" class="p-2 text-emerald-600 hover:bg-emerald-100 rounded-lg transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="deleteCategory(${idx})" title="حذف دسته‌بندی" class="p-2 text-rose-600 hover:bg-rose-100 rounded-lg transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function handleAddCategory(e) {
+            e.preventDefault();
+            const input = document.getElementById('newCategoryInput');
+            const newName = input.value.trim();
+            if (!newName) return;
+            if (categories.includes(newName)) {
+                showToast('این دسته‌بندی از قبل وجود دارد', 'error');
+                return;
+            }
+            categories.push(newName);
+            saveCategories();
+            input.value = '';
+            renderCategoriesList();
+            showToast(`دسته‌بندی «${newName}» اضافه شد`, 'success');
+        }
+
+        async function renameCategory(idx) {
+            const oldName = categories[idx];
+            const input = document.getElementById(`catEditInput_${idx}`);
+            const newName = input.value.trim();
+            if (!newName) {
+                showToast('نام دسته‌بندی نمی‌تواند خالی باشد', 'error');
+                input.value = oldName;
+                return;
+            }
+            if (newName === oldName) return;
+            if (categories.includes(newName)) {
+                showToast('این نام دسته‌بندی تکراری است', 'error');
+                input.value = oldName;
+                return;
+            }
+
+            categories[idx] = newName;
+            saveCategories();
+
+            // به‌روزرسانی خودکار تمام وسایل دارای این دسته‌بندی
+            let updatedCount = 0;
+            for (const item of allItems) {
+                if (item.category === oldName) {
+                    item.category = newName;
+                    await saveItemToDB(item);
+                    updatedCount++;
+                }
+            }
+
+            renderCategoriesList();
+            await loadAndRender();
+            showToast(`نام دسته‌بندی به «${newName}» تغییر یافت${updatedCount > 0 ? ` (${updatedCount} وسیله به‌روز شد)` : ''}`, 'success');
+        }
+
+        async function deleteCategory(idx) {
+            if (categories.length <= 1) {
+                showToast('حداقل یک دسته‌بندی باید وجود داشته باشد', 'error');
+                return;
+            }
+            const removed = categories[idx];
+            categories.splice(idx, 1);
+            const fallbackCategory = categories.includes('متفرقه') ? 'متفرقه' : categories[0];
+            saveCategories();
+
+            // انتقال وسایل این دسته‌بندی به دسته‌بندی جایگزین
+            for (const item of allItems) {
+                if (item.category === removed) {
+                    item.category = fallbackCategory;
+                    await saveItemToDB(item);
+                }
+            }
+
+            renderCategoriesList();
+            await loadAndRender();
+            showToast(`دسته‌بندی «${removed}» حذف شد`, 'success');
+        }
 
         async function loadAndRender() {
             allItems = await getAllItemsFromDB();
@@ -1166,6 +1361,17 @@
                     }
 
                     closeImportModal();
+                    // افزودن دسته‌بندی‌های جدیدِ موجود در فایل CSV به لیست دسته‌بندی‌ها
+                    const importedItems = await getAllItemsFromDB();
+                    let addedCats = false;
+                    importedItems.forEach(it => {
+                        if (it.category && !categories.includes(it.category)) {
+                            categories.push(it.category);
+                            addedCats = true;
+                        }
+                    });
+                    if (addedCats) saveCategories();
+
                     await loadAndRender();
                     showToast(`${importedCount} مورد با موفقیت از فایل CSV بارگذاری شد`, 'success');
                 } catch (err) {
