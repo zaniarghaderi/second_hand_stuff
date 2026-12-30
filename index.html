@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدیریت وسایل دست‌دوم | لیست فروش</title>
-    <!-- فونت وزیرمتن از گوگل -->
+    <title>مدیریت وسایل برای فروش | انبارک</title>
+    <!-- فونت وزیرمتن برای خوانایی عالی فارسی -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,11 +19,11 @@
                     },
                     colors: {
                         brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
                         }
                     }
                 }
@@ -34,8 +34,9 @@
         body {
             font-family: 'Vazirmatn', sans-serif;
             background-color: #f8fafc;
+            color: #0f172a;
         }
-        /* اسکرول بار زیبا */
+        /* اسکرول‌بار سفارشی */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -45,118 +46,118 @@
         }
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
-            border-radius: 9999px;
+            border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        /* انیمیشن نرم برای مودال‌ها */
-        .modal-enter {
-            animation: modalFadeIn 0.2s ease-out forwards;
-        }
-        @keyframes modalFadeIn {
+        /* انیمیشن نرم برای مودال‌ها و پیام‌ها */
+        @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.96); }
             to { opacity: 1; transform: scale(1); }
         }
-        .drop-active {
-            border-color: #0284c7 !important;
-            background-color: #f0f9ff !important;
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        .drop-zone-active {
+            border-color: #4f46e5 !important;
+            background-color: #eef2ff !important;
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased">
 
-    <!-- هدر اصلی -->
+    <!-- نوار بالایی (Header) -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-md shadow-brand-500/20">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-bold text-slate-900">مدیریت وسایل برای فروش</h1>
-                        <p class="text-xs text-slate-500 mt-0.5">ذخیره‌سازی محلی در مرورگر (IndexedDB) + خروجی و ورودی CSV</p>
-                    </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
                 </div>
-
-                <!-- دکمه‌های عملیاتی بالا -->
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openAddModal()" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        افزودن وسیله جدید
-                    </button>
-
-                    <button onclick="openExportModal()" class="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-medium px-3.5 py-2.5 rounded-xl transition active:scale-95" title="خروجی اکسل / CSV">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                        خروجی CSV
-                    </button>
-
-                    <button onclick="openImportModal()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-sm font-medium px-3.5 py-2.5 rounded-xl transition active:scale-95" title="وارد کردن فایل CSV">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                        </svg>
-                        ورودی CSV
-                    </button>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">لیست وسایل من</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">آماده‌سازی برای فروش در Tori، دیوار و Marketplace</p>
                 </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- دکمه ورودی CSV -->
+                <button onclick="openImportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer" title="بارگذاری فایل CSV">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    <span class="hidden md:inline">ورودی CSV</span>
+                </button>
+
+                <!-- دکمه خروجی CSV -->
+                <button onclick="openExportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition cursor-pointer" title="دانلود خروجی CSV">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span class="hidden md:inline">خروجی CSV</span>
+                </button>
+
+                <!-- دکمه افزودن وسیله جدید -->
+                <button onclick="openFormModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm shadow-brand-500/30 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span>افزودن وسیله</span>
+                </button>
             </div>
         </div>
     </header>
 
     <!-- محتوای اصلی -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-        <!-- کارت‌های آمار خلاصه -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+        <!-- بخش آمار خلاصه -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500">تعداد کل وسایل</p>
-                    <p id="statTotal" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">تعداد کل وسایل</p>
+                    <p id="statTotal" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                     </svg>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500">آماده برای فروش</p>
-                    <p id="statForSale" class="text-2xl font-bold text-brand-600 mt-1">0</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">آماده برای فروش</p>
+                    <p id="statForSale" class="text-2xl sm:text-3xl font-bold text-brand-600 mt-1">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                     </svg>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500">فروخته‌شده</p>
-                    <p id="statSold" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">فروخته‌شده</p>
+                    <p id="statSold" class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500">ارزش کل (یورو)</p>
-                    <p id="statValue" class="text-2xl font-bold text-amber-600 mt-1" dir="ltr">0 €</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">جمع ارزش کل</p>
+                    <p id="statValue" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1" dir="ltr">0 €</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
@@ -164,105 +165,1047 @@
         </section>
 
         <!-- نوار جستجو و فیلترها -->
-        <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm mb-6">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                <!-- جستجو -->
-                <div class="md:col-span-5 relative">
-                    <svg class="w-5 h-5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <input id="searchInput" type="text" placeholder="جستجو در نام یا توضیحات وسیله..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition">
-                </div>
+        <section class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <!-- جستجو -->
+            <div class="relative flex-1">
+                <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" id="searchInput" oninput="applyFilters()" placeholder="جستجو در نام یا توضیحات وسیله..." class="w-full pr-11 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+            </div>
 
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                 <!-- فیلتر دسته‌بندی -->
-                <div class="md:col-span-3">
-                    <select id="categoryFilter" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm bg-white transition">
-                        <option value="all">همه دسته‌بندی‌ها</option>
-                        <option value="لوازم خانه">لوازم خانه</option>
-                        <option value="الکترونیک">الکترونیک</option>
-                        <option value="لباس">لباس</option>
-                        <option value="کتاب">کتاب</option>
-                        <option value="مبلمان">مبلمان</option>
-                        <option value="متفرقه">متفرقه</option>
-                    </select>
-                </div>
+                <select id="categoryFilter" onchange="applyFilters()" class="flex-1 sm:flex-none px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                    <option value="all">همه دسته‌بندی‌ها</option>
+                    <option value="لوازم خانه">لوازم خانه</option>
+                    <option value="الکترونیک">الکترونیک</option>
+                    <option value="لباس">لباس</option>
+                    <option value="کتاب">کتاب</option>
+                    <option value="مبلمان">مبلمان</option>
+                    <option value="متفرقه">متفرقه</option>
+                </select>
 
                 <!-- فیلتر وضعیت فروش -->
-                <div class="md:col-span-2">
-                    <select id="statusFilter" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm bg-white transition">
-                        <option value="all">همه وضعیت‌ها</option>
-                        <option value="for_sale">برای فروش</option>
-                        <option value="sold">فروخته‌شده</option>
-                    </select>
-                </div>
+                <select id="saleStatusFilter" onchange="applyFilters()" class="flex-1 sm:flex-none px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                    <option value="all">همه وضعیت‌ها</option>
+                    <option value="for_sale">برای فروش</option>
+                    <option value="sold">فروخته‌شده</option>
+                </select>
 
-                <!-- مرتب‌سازی -->
-                <div class="md:col-span-2">
-                    <select id="sortFilter" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm bg-white transition">
-                        <option value="newest">جدیدترین</option>
-                        <option value="price_asc">ارزان‌ترین</option>
-                        <option value="price_desc">گران‌ترین</option>
-                    </select>
-                </div>
+                <!-- دکمه پاک کردن فیلترها -->
+                <button onclick="resetFilters()" id="resetFiltersBtn" class="hidden px-3 py-2.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition cursor-pointer whitespace-nowrap">
+                    پاک کردن فیلتر
+                </button>
             </div>
         </section>
 
         <!-- گرید کارت‌های وسایل -->
-        <section id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            <!-- کارت‌ها توسط جاوااسکریپت رندر می‌شوند -->
-        </section>
-
-        <!-- وضعیت خالی بودن لیست -->
-        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center bg-white rounded-3xl border border-dashed border-slate-300 mt-4">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
-                </svg>
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-semibold text-slate-700">
+                    فهرست وسایل <span id="filteredCount" class="text-sm font-normal text-slate-500"></span>
+                </h2>
             </div>
-            <h3 class="text-lg font-semibold text-slate-800">هیچ وسیله‌ای یافت نشد</h3>
-            <p class="text-sm text-slate-500 mt-1 max-w-sm">برای شروع، اولین وسیله خود را برای فروش اضافه کنید یا یک فایل CSV قبلی را وارد نمایید.</p>
-            <button onclick="openAddModal()" class="mt-5 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow-sm transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                </svg>
-                افزودن اولین وسیله
-            </button>
-        </div>
 
+            <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- کارت‌ها به صورت داینامیک اینجا قرار می‌گیرند -->
+            </div>
+
+            <!-- حالت خالی (Empty State) -->
+            <div id="emptyState" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center mt-4">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-700 mb-1">هنوز وسیله‌ای ثبت نشده است</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">می‌توانید اولین وسیله خود را اضافه کنید یا یک فایل CSV قبلی را بارگذاری نمایید.</p>
+                <div class="flex items-center justify-center gap-3">
+                    <button onclick="openFormModal()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                        + افزودن اولین وسیله
+                    </button>
+                    <button onclick="openImportModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-xl transition cursor-pointer">
+                        ورودی از CSV
+                    </button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- فوتر -->
-    <footer class="bg-white border-t border-slate-200 py-4 mt-10">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
-            <span>تمام داده‌ها و تصاویر به صورت امن روی مرورگر شما (IndexedDB) ذخیره می‌شوند.</span>
-            <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                پایگاه داده محلی فعال
-            </span>
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>تمام اطلاعات و تصاویر به صورت محلی در مرورگر شما (IndexedDB) ذخیره می‌شوند.</p>
+            <p>برای پشتیبان‌گیری دائم، هر از گاهی از دکمه <span class="font-semibold text-emerald-700">خروجی CSV</span> استفاده کنید.</p>
         </div>
     </footer>
 
     <!-- ==================== مودال افزودن / ویرایش وسیله ==================== -->
-    <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl w-full max-w-xl shadow-2xl border border-slate-100 modal-enter overflow-hidden my-auto">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                <h2 id="modalTitle" class="text-lg font-bold text-slate-900">افزودن وسیله جدید</h2>
-                <button onclick="closeItemModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+    <div id="formModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto animate-fade-in">
+            <div class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10 rounded-t-3xl">
+                <h2 id="formModalTitle" class="text-lg font-bold text-slate-800">افزودن وسیله جدید</h2>
+                <button onclick="closeFormModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
             </div>
 
-            <form id="itemForm" class="p-6 space-y-4">
+            <form id="itemForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-5">
                 <input type="hidden" id="itemId">
 
                 <!-- آپلود عکس با Drag & Drop -->
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1.5">تصویر وسیله (فشرده‌سازی خودکار)</label>
-                    <div id="dropZone" class="border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center cursor-pointer hover:border-brand-400 transition relative bg-slate-50">
-                        <input type="file" id="imageInput" accept="image/*" class="hidden">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">تصویر وسیله (اختیاری - فشرده‌سازی خودکار)</label>
+                    <div id="dropZone" class="relative border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center transition cursor-pointer hover:border-brand-500 hover:bg-brand-50/30">
+                        <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)">
                         
-                        <div id="uploadPlaceholder" class="py-3">
-                            <svg class="w-8 h-8 text-slate-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.
+                        <!-- پیش‌نمایش عکس -->
+                        <div id="imagePreviewContainer" class="hidden flex flex-col items-center">
+                            <img id="imagePreview" src="" alt="پیش‌نمایش" class="max-h-48 rounded-xl object-contain shadow-sm border border-slate-200 mb-3">
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="document.getElementById('imageInput').click()" class="px-3 py-1.5 text-xs font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-lg transition cursor-pointer">
+                                    تغییر عکس
+                                </button>
+                                <button type="button" onclick="removeSelectedImage(event)" class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition cursor-pointer">
+                                    حذف عکس
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- راهنمای آپلود -->
+                        <div id="uploadPlaceholder" onclick="document.getElementById('imageInput').click()" class="flex flex-col items-center justify-center py-2">
+                            <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mb-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm font-medium text-slate-700">برای انتخاب عکس کلیک کنید یا فایل را اینجا بکشید</p>
+                            <p class="text-xs text-slate-400 mt-1">تصاویر به صورت خودکار فشرده می‌شوند تا حجم مرورگر پر نشود</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نام وسیله -->
+                <div>
+                    <label for="itemName" class="block text-sm font-semibold text-slate-700 mb-1.5">نام وسیله <span class="text-rose-500">*</span></label>
+                    <input type="text" id="itemName" required placeholder="مثال: قهوه‌ساز دلونگی، میز مطالعه ایکیا..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                </div>
+
+                <!-- دسته‌بندی و وضعیت کالا -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="itemCategory" class="block text-sm font-semibold text-slate-700 mb-1.5">دسته‌بندی</label>
+                        <select id="itemCategory" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                            <option value="لوازم خانه">لوازم خانه</option>
+                            <option value="الکترونیک">الکترونیک</option>
+                            <option value="لباس">لباس</option>
+                            <option value="کتاب">کتاب</option>
+                            <option value="مبلمان">مبلمان</option>
+                            <option value="متفرقه">متفرقه</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="itemCondition" class="block text-sm font-semibold text-slate-700 mb-1.5">وضعیت کالا</label>
+                        <select id="itemCondition" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                            <option value="نو">نو</option>
+                            <option value="در حد نو">در حد نو</option>
+                            <option value="کارکرده سالم" selected>کارکرده سالم</option>
+                            <option value="نیازمند تعمیر">نیازمند تعمیر</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- قیمت و وضعیت فروش -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="itemPrice" class="block text-sm font-semibold text-slate-700 mb-1.5">قیمت پیشنهادی (€ یورو)</label>
+                        <div class="relative">
+                            <input type="number" id="itemPrice" step="0.01" min="0" placeholder="0" class="w-full px-4 pl-12 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition" dir="ltr">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">€</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="itemSaleStatus" class="block text-sm font-semibold text-slate-700 mb-1.5">وضعیت فروش</label>
+                        <select id="itemSaleStatus" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                            <option value="for_sale">برای فروش</option>
+                            <option value="sold">فروخته‌شده</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- توضیحات تکمیلی -->
+                <div>
+                    <label for="itemDescription" class="block text-sm font-semibold text-slate-700 mb-1.5">توضیحات تکمیلی</label>
+                    <textarea id="itemDescription" rows="3" placeholder="ابعاد، برند، خط و خش احتمالی، لوازم جانبی همراه یا نکات تحویل..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition resize-none"></textarea>
+                </div>
+
+                <!-- دکمه‌های فرم -->
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeFormModal()" class="px-5 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+                        انصراف
+                    </button>
+                    <button type="submit" id="saveItemBtn" class="px-6 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm transition cursor-pointer">
+                        ذخیره وسیله
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== مودال جزئیات و عکس بزرگ ==================== -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden animate-fade-in">
+            <div class="relative bg-slate-100 flex items-center justify-center min-h-[240px] max-h-[420px]">
+                <img id="detailImage" src="" alt="" class="w-full max-h-[420px] object-contain">
+                <button onclick="closeDetailModal()" class="absolute top-4 left-4 p-2 bg-white/90 hover:bg-white text-slate-700 rounded-full shadow-md transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <span id="detailSaleBadge" class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold shadow-sm"></span>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span id="detailCategory" class="px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded-lg text-xs font-medium"></span>
+                            <span id="detailCondition" class="px-2.5 py-0.5 bg-amber-50 text-amber-700 border border-amber-200/60 rounded-lg text-xs font-medium"></span>
+                        </div>
+                        <h3 id="detailName" class="text-xl font-bold text-slate-800"></h3>
+                    </div>
+                    <div id="detailPrice" class="text-2xl font-extrabold text-brand-600" dir="ltr"></div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <p class="text-xs font-semibold text-slate-500 mb-1">توضیحات:</p>
+                    <p id="detailDescription" class="text-sm text-slate-700 whitespace-pre-line leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                    <p id="detailDate" class="text-xs text-slate-400"></p>
+                    <div class="flex items-center gap-2">
+                        <button id="detailToggleStatusBtn" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer"></button>
+                        <button id="detailEditBtn" class="px-4 py-2 text-xs sm:text-sm font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-xl transition cursor-pointer">
+                            ویرایش
+                        </button>
+                        <button id="detailDeleteBtn" class="px-4 py-2 text-xs sm:text-sm font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl transition cursor-pointer">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== مودال خروجی CSV ==================== -->
+    <div id="exportModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 animate-fade-in">
+            <h3 class="text-lg font-bold text-slate-800 mb-2">خروجی فایل CSV (مخصوص اکسل)</h3>
+            <p class="text-sm text-slate-500 mb-5">فایل با انکودینگ <strong>UTF-8 with BOM</strong> ساخته می‌شود تا حروف فارسی در اکسل بدون بهم‌ریختگی نمایش داده شوند.</p>
+
+            <div class="space-y-3 mb-6">
+                <button onclick="exportCSV('all')" class="w-full p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 text-right transition cursor-pointer flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-slate-800 text-sm">دانلود کل لیست وسایل</p>
+                        <p class="text-xs text-slate-500 mt-0.5">شامل <span id="exportAllCount">0</span> مورد</p>
+                    </div>
+                    <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                </button>
+
+                <button onclick="exportCSV('filtered')" class="w-full p-4 rounded-2xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 text-right transition cursor-pointer flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-slate-800 text-sm">دانلود فقط موارد فیلترشده فعلی</p>
+                        <p class="text-xs text-slate-500 mt-0.5">شامل <span id="exportFilteredCount">0</span> مورد</p>
+                    </div>
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <button onclick="closeExportModal()" class="w-full py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+                بستن
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== مودال ورودی CSV ==================== -->
+    <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 animate-fade-in">
+            <h3 class="text-lg font-bold text-slate-800 mb-2">بارگذاری فایل CSV</h3>
+            <p class="text-sm text-slate-500 mb-5">فایل CSV که قبلاً از این اپلیکیشن دریافت کرده‌اید را انتخاب کنید تا اطلاعات آن لود شود.</p>
+
+            <div class="mb-5">
+                <label class="block text-xs font-semibold text-slate-700 mb-2">نحوه افزودن اطلاعات:</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="importMode" value="append" checked class="text-brand-600 focus:ring-brand-500">
+                        <span class="text-xs font-medium text-slate-700">اضافه به لیست فعلی</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="importMode" value="replace" class="text-brand-600 focus:ring-brand-500">
+                        <span class="text-xs font-medium text-rose-700">جایگزینی کل لیست</span>
+                    </label>
+                </div>
+            </div>
+
+            <div onclick="document.getElementById('csvFileInput').click()" class="border-2 border-dashed border-slate-300 hover:border-brand-500 hover:bg-brand-50/30 rounded-2xl p-6 text-center cursor-pointer transition mb-5">
+                <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" onchange="handleCSVImport(event)">
+                <svg class="w-8 h-8 mx-auto text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <p class="text-sm font-medium text-slate-700">انتخاب فایل CSV</p>
+                <p class="text-xs text-slate-400 mt-1">فرمت مجاز: csv.</p>
+            </div>
+
+            <button onclick="closeImportModal()" class="w-full py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+                انصراف
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== مودال تایید حذف (بدون alert/confirm) ==================== -->
+    <div id="confirmDeleteModal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 text-center animate-fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">حذف وسیله</h3>
+            <p id="confirmDeleteText" class="text-sm text-slate-500 mb-6">آیا از حذف این وسیله مطمئن هستید؟ این عمل قابل بازگشت نیست.</p>
+            <div class="flex items-center gap-3">
+                <button onclick="closeConfirmDeleteModal()" class="flex-1 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+                    انصراف
+                </button>
+                <button id="confirmDeleteActionBtn" class="flex-1 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition cursor-pointer">
+                    بله، حذف شود
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- کانتینر پیام‌های Toast -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-[70] flex flex-col gap-2"></div>
+
+    <script>
+        /* =========================================================
+           تنظیمات و مدیریت دیتابیس محلی IndexedDB
+        ========================================================= */
+        const DB_NAME = 'SecondHandInventoryDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'items';
+
+        let db = null;
+        let allItems = [];
+        let filteredItems = [];
+        let currentImageBase64 = '';
+        let itemToDeleteId = null;
+
+        // تصویر پیش‌فرض SVG برای وسایل بدون عکس
+        const PLACEHOLDER_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f1f5f9'/%3E%3Cg fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='150' y='105' width='100' height='75' rx='8'/%3E%3Ccircle cx='180' cy='132' r='8'/%3E%3Cpath d='M150 165l28-24 22 18 18-14 32 25'/%3E%3C/g%3E%3Ctext x='200' y='210' font-family='Tahoma, sans-serif' font-size='14' fill='%2394a3b8' text-anchor='middle'%3E%D8%A8%D8%AF%D9%88%D9%86 %D8%AA%D8%B5%D9%88%DB%8C%D8%B1%3C/text%3E%3C/svg%3E";
+
+        // راه‌اندازی IndexedDB
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onupgradeneeded = (event) => {
+                    const database = event.target.result;
+                    if (!database.objectStoreNames.contains(STORE_NAME)) {
+                        database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+
+                request.onsuccess = (event) => {
+                    db = event.target.result;
+                    resolve(db);
+                };
+
+                request.onerror = (event) => {
+                    console.error('خطا در باز کردن دیتابیس:', event.target.error);
+                    showToast('خطا در اتصال به حافظه مرورگر', 'error');
+                    reject(event.target.error);
+                };
+            });
+        }
+
+        // دریافت تمام موارد از دیتابیس
+        function getAllItemsFromDB() {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const request = store.getAll();
+                request.onsuccess = () => resolve(request.result || []);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // ذخیره یا به‌روزرسانی یک مورد
+        function saveItemToDB(item) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const request = store.put(item);
+                request.onsuccess = () => resolve(item);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // حذف یک مورد
+        function deleteItemFromDB(id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const request = store.delete(id);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // پاک کردن کل دیتابیس (برای جایگزینی با CSV)
+        function clearAllItemsInDB() {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const request = store.clear();
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        /* =========================================================
+           راه‌اندازی اولیه صفحه
+        ========================================================= */
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await initDB();
+                await loadAndRender();
+                setupDragAndDrop();
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        async function loadAndRender() {
+            allItems = await getAllItemsFromDB();
+            // مرتب‌سازی بر اساس جدیدترین تاریخ ثبت
+            allItems.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            updateStats();
+            applyFilters();
+        }
+
+        /* =========================================================
+           نمایش آمار و کارت‌ها
+        ========================================================= */
+        function updateStats() {
+            const total = allItems.length;
+            const forSale = allItems.filter(i => i.saleStatus !== 'sold').length;
+            const sold = allItems.filter(i => i.saleStatus === 'sold').length;
+            const totalVal = allItems.reduce((sum, i) => sum + (parseFloat(i.price) || 0), 0);
+
+            document.getElementById('statTotal').textContent = total.toLocaleString('fa-IR');
+            document.getElementById('statForSale').textContent = forSale.toLocaleString('fa-IR');
+            document.getElementById('statSold').textContent = sold.toLocaleString('fa-IR');
+            document.getElementById('statValue').textContent = `${formatEuro(totalVal)} €`;
+        }
+
+        function formatEuro(num) {
+            const val = parseFloat(num) || 0;
+            return Number.isInteger(val) ? val.toLocaleString('en-US') : val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('searchInput').value.trim().toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const saleStatus = document.getElementById('saleStatusFilter').value;
+
+            const isFiltered = search !== '' || category !== 'all' || saleStatus !== 'all';
+            document.getElementById('resetFiltersBtn').classList.toggle('hidden', !isFiltered);
+
+            filteredItems = allItems.filter(item => {
+                const matchSearch = !search ||
+                    (item.name && item.name.toLowerCase().includes(search)) ||
+                    (item.description && item.description.toLowerCase().includes(search));
+                const matchCategory = category === 'all' || item.category === category;
+                const matchSaleStatus = saleStatus === 'all' || (item.saleStatus || 'for_sale') === saleStatus;
+                return matchSearch && matchCategory && matchSaleStatus;
+            });
+
+            renderGrid();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('saleStatusFilter').value = 'all';
+            applyFilters();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('itemsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('filteredCount');
+
+            countLabel.textContent = allItems.length > 0 ? `(${filteredItems.length} از ${allItems.length})` : '';
+
+            if (filteredItems.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filteredItems.map(item => {
+                const isSold = item.saleStatus === 'sold';
+                const imgSrc = item.image ? item.image : PLACEHOLDER_IMG;
+                const conditionBadgeColor = getConditionColor(item.condition);
+
+                return `
+                <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col ${isSold ? 'opacity-80' : ''}">
+                    <!-- تصویر بندانگشتی -->
+                    <div onclick="openDetailModal('${item.id}')" class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer">
+                        <img src="${imgSrc}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ${isSold ? 'bg-emerald-600 text-white' : 'bg-white/95 text-brand-700'}">
+                            ${isSold ? 'فروخته‌شده' : 'برای فروش'}
+                        </span>
+                    </div>
+
+                    <!-- اطلاعات کارت -->
+                    <div class="p-4 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(item.category || 'متفرقه')}</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded-md border ${conditionBadgeColor}">${escapeHtml(item.condition || 'کارکرده سالم')}</span>
+                        </div>
+
+                        <h3 onclick="openDetailModal('${item.id}')" class="font-bold text-slate-800 text-base mb-1 line-clamp-1 cursor-pointer hover:text-brand-600 transition">
+                            ${escapeHtml(item.name)}
+                        </h3>
+
+                        <p class="text-xs text-slate-500 line-clamp-2 mb-3 flex-1">
+                            ${item.description ? escapeHtml(item.description) : 'بدون توضیحات تکمیلی'}
+                        </p>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-100 mt-auto">
+                            <div class="text-lg font-extrabold ${isSold ? 'text-slate-400 line-through' : 'text-brand-600'}" dir="ltr">
+                                ${formatEuro(item.price)} €
+                            </div>
+
+                            <div class="flex items-center gap-1">
+                                <!-- تغییر سریع وضعیت فروش -->
+                                <button onclick="toggleSaleStatus('${item.id}')" title="${isSold ? 'برگرداندن به برای فروش' : 'علامت به عنوان فروخته‌شده'}" class="p-2 rounded-lg transition cursor-pointer ${isSold ? 'text-amber-600 hover:bg-amber-50' : 'text-emerald-600 hover:bg-emerald-50'}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        ${isSold
+                                            ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>'
+                                            : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>'}
+                                    </svg>
+                                </button>
+                                <!-- ویرایش -->
+                                <button onclick="openFormModal('${item.id}')" title="ویرایش" class="p-2 text-slate-500 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                    </svg>
+                                </button>
+                                <!-- حذف -->
+                                <button onclick="askDeleteItem('${item.id}')" title="حذف" class="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function getConditionColor(condition) {
+            switch (condition) {
+                case 'نو': return 'bg-emerald-50 text-emerald-700 border-emerald-200/70';
+                case 'در حد نو': return 'bg-sky-50 text-sky-700 border-sky-200/70';
+                case 'نیازمند تعمیر': return 'bg-rose-50 text-rose-700 border-rose-200/70';
+                default: return 'bg-amber-50 text-amber-700 border-amber-200/70';
+            }
+        }
+
+        /* =========================================================
+           فرم افزودن / ویرایش و فشرده‌سازی عکس روی Canvas
+        ========================================================= */
+        function openFormModal(editId = null) {
+            const modal = document.getElementById('formModal');
+            const title = document.getElementById('formModalTitle');
+            document.getElementById('itemForm').reset();
+            currentImageBase64 = '';
+            updateImagePreviewUI();
+
+            if (editId) {
+                const item = allItems.find(i => i.id === editId);
+                if (!item) return;
+                title.textContent = 'ویرایش وسیله';
+                document.getElementById('itemId').value = item.id;
+                document.getElementById('itemName').value = item.name || '';
+                document.getElementById('itemCategory').value = item.category || 'متفرقه';
+                document.getElementById('itemCondition').value = item.condition || 'کارکرده سالم';
+                document.getElementById('itemPrice').value = item.price !== undefined ? item.price : '';
+                document.getElementById('itemSaleStatus').value = item.saleStatus || 'for_sale';
+                document.getElementById('itemDescription').value = item.description || '';
+                currentImageBase64 = item.image || '';
+                updateImagePreviewUI();
+            } else {
+                title.textContent = 'افزودن وسیله جدید';
+                document.getElementById('itemId').value = '';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.add('hidden');
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const idInput = document.getElementById('itemId').value;
+            const name = document.getElementById('itemName').value.trim();
+            if (!name) {
+                showToast('لطفاً نام وسیله را وارد کنید', 'error');
+                return;
+            }
+
+            const existing = idInput ? allItems.find(i => i.id === idInput) : null;
+
+            const itemData = {
+                id: idInput || 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                name,
+                category: document.getElementById('itemCategory').value,
+                condition: document.getElementById('itemCondition').value,
+                price: parseFloat(document.getElementById('itemPrice').value) || 0,
+                saleStatus: document.getElementById('itemSaleStatus').value,
+                description: document.getElementById('itemDescription').value.trim(),
+                image: currentImageBase64,
+                createdAt: existing ? existing.createdAt : new Date().toISOString()
+            };
+
+            try {
+                await saveItemToDB(itemData);
+                closeFormModal();
+                await loadAndRender();
+                showToast(existing ? 'اطلاعات وسیله با موفقیت ویرایش شد' : 'وسیله جدید با موفقیت اضافه شد', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('خطا در ذخیره‌سازی اطلاعات', 'error');
+            }
+        }
+
+        // راه‌اندازی Drag & Drop برای آپلود عکس
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.classList.add('drop-zone-active');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.classList.remove('drop-zone-active');
+                });
+            });
+            dropZone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer.files;
+                if (files && files.length > 0) {
+                    processImageFile(files[0]);
+                }
+            });
+        }
+
+        function handleImageFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                processImageFile(file);
+            }
+        }
+
+        // فشرده‌سازی خودکار عکس روی Canvas قبل از ذخیره
+        function processImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('لطفاً فقط فایل تصویری انتخاب کنید', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 900; // حداکثر عرض یا ارتفاع برای تعادل کیفیت و حجم
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height && width > maxDim) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    } else if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // خروجی JPEG با کیفیت 0.72 برای حجم بسیار کم
+                    currentImageBase64 = canvas.toDataURL('image/jpeg', 0.72);
+                    updateImagePreviewUI();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateImagePreviewUI() {
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const placeholder = document.getElementById('uploadPlaceholder');
+            const previewImg = document.getElementById('imagePreview');
+
+            if (currentImageBase64) {
+                previewImg.src = currentImageBase64;
+                previewContainer.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                previewImg.src = '';
+                previewContainer.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        function removeSelectedImage(e) {
+            e.stopPropagation();
+            currentImageBase64 = '';
+            document.getElementById('imageInput').value = '';
+            updateImagePreviewUI();
+        }
+
+        /* =========================================================
+           تغییر وضعیت فروش، حذف و مودال جزئیات
+        ========================================================= */
+        async function toggleSaleStatus(id) {
+            const item = allItems.find(i => i.id === id);
+            if (!item) return;
+            item.saleStatus = item.saleStatus === 'sold' ? 'for_sale' : 'sold';
+            await saveItemToDB(item);
+            await loadAndRender();
+            showToast(item.saleStatus === 'sold' ? 'به عنوان «فروخته‌شده» علامت‌گذاری شد' : 'به حالت «برای فروش» برگشت', 'success');
+        }
+
+        function askDeleteItem(id) {
+            const item = allItems.find(i => i.id === id);
+            if (!item) return;
+            itemToDeleteId = id;
+            document.getElementById('confirmDeleteText').textContent = `آیا از حذف «${item.name}» مطمئن هستید؟`;
+            document.getElementById('confirmDeleteModal').classList.remove('hidden');
+        }
+
+        function closeConfirmDeleteModal() {
+            itemToDeleteId = null;
+            document.getElementById('confirmDeleteModal').classList.add('hidden');
+        }
+
+        document.getElementById('confirmDeleteActionBtn').addEventListener('click', async () => {
+            if (!itemToDeleteId) return;
+            await deleteItemFromDB(itemToDeleteId);
+            closeConfirmDeleteModal();
+            closeDetailModal();
+            await loadAndRender();
+            showToast('وسیله با موفقیت حذف شد', 'success');
+        });
+
+        function openDetailModal(id) {
+            const item = allItems.find(i => i.id === id);
+            if (!item) return;
+
+            const isSold = item.saleStatus === 'sold';
+            document.getElementById('detailImage').src = item.image || PLACEHOLDER_IMG;
+            document.getElementById('detailName').textContent = item.name;
+            document.getElementById('detailCategory').textContent = item.category || 'متفرقه';
+            document.getElementById('detailCondition').textContent = item.condition || 'کارکرده سالم';
+            document.getElementById('detailPrice').textContent = `${formatEuro(item.price)} €`;
+            document.getElementById('detailDescription').textContent = item.description || 'توضیحاتی ثبت نشده است.';
+
+            const dateObj = item.createdAt ? new Date(item.createdAt) : new Date();
+            document.getElementById('detailDate').textContent = `تاریخ ثبت: ${dateObj.toLocaleDateString('fa-IR')}`;
+
+            const badge = document.getElementById('detailSaleBadge');
+            badge.textContent = isSold ? 'فروخته‌شده' : 'برای فروش';
+            badge.className = `absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${isSold ? 'bg-emerald-600 text-white' : 'bg-white text-brand-700'}`;
+
+            const toggleBtn = document.getElementById('detailToggleStatusBtn');
+            toggleBtn.textContent = isSold ? 'برگشت به برای فروش' : 'علامت فروخته‌شده';
+            toggleBtn.className = `px-4 py-2 text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer ${isSold ? 'text-amber-700 bg-amber-50 hover:bg-amber-100' : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100'}`;
+            toggleBtn.onclick = async () => {
+                await toggleSaleStatus(id);
+                openDetailModal(id);
+            };
+
+            document.getElementById('detailEditBtn').onclick = () => {
+                closeDetailModal();
+                openFormModal(id);
+            };
+            document.getElementById('detailDeleteBtn').onclick = () => askDeleteItem(id);
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        /* =========================================================
+           خروجی CSV (Export) با انکودینگ UTF-8 with BOM
+        ========================================================= */
+        function openExportModal() {
+            document.getElementById('exportAllCount').textContent = allItems.length;
+            document.getElementById('exportFilteredCount').textContent = filteredItems.length;
+            document.getElementById('exportModal').classList.remove('hidden');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.add('hidden');
+        }
+
+        function escapeCSV(val) {
+            if (val === null || val === undefined) return '""';
+            const str = String(val).replace(/"/g, '""');
+            return `"${str}"`;
+        }
+
+        function exportCSV(scope) {
+            const list = scope === 'filtered' ? filteredItems : allItems;
+            if (list.length === 0) {
+                showToast('موردی برای خروجی گرفتن وجود ندارد', 'error');
+                return;
+            }
+
+            const headers = ['id', 'name', 'category', 'price', 'condition', 'saleStatus', 'description', 'createdAt', 'image'];
+            const rows = [headers.join(',')];
+
+            list.forEach(item => {
+                rows.push([
+                    escapeCSV(item.id),
+                    escapeCSV(item.name),
+                    escapeCSV(item.category),
+                    escapeCSV(item.price),
+                    escapeCSV(item.condition),
+                    escapeCSV(item.saleStatus === 'sold' ? 'فروخته‌شده' : 'برای فروش'),
+                    escapeCSV(item.description),
+                    escapeCSV(item.createdAt),
+                    escapeCSV(item.image || '')
+                ].join(','));
+            });
+
+            // افزودن BOM (\uFEFF) برای نمایش صحیح فارسی در اکسل
+            const csvContent = '\uFEFF' + rows.join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            const dateStr = new Date().toISOString().slice(0, 10);
+            link.href = url;
+            link.setAttribute('download', `inventory-list-${dateStr}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            closeExportModal();
+            showToast(`فایل CSV با ${list.length} مورد دانلود شد`, 'success');
+        }
+
+        /* =========================================================
+           ورودی CSV (Import) و پارس استاندارد
+        ========================================================= */
+        function openImportModal() {
+            document.getElementById('csvFileInput').value = '';
+            document.getElementById('importModal').classList.remove('hidden');
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').classList.add('hidden');
+        }
+
+        function parseCSVText(text) {
+            // حذف BOM احتمالی
+            if (text.charCodeAt(0) === 0xFEFF) {
+                text = text.slice(1);
+            }
+
+            const rows = [];
+            let currentRow = [];
+            let currentCell = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (inQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        currentCell += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
+                    } else {
+                        currentCell += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        currentRow.push(currentCell);
+                        currentCell = '';
+                    } else if (char === '\r' && nextChar === '\n') {
+                        currentRow.push(currentCell);
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentCell = '';
+                        i++;
+                    } else if (char === '\n' || char === '\r') {
+                        currentRow.push(currentCell);
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentCell = '';
+                    } else {
+                        currentCell += char;
+                    }
+                }
+            }
+
+            if (currentCell.length > 0 || currentRow.length > 0) {
+                currentRow.push(currentCell);
+                rows.push(currentRow);
+            }
+
+            return rows.filter(r => r.some(cell => cell.trim() !== ''));
+        }
+
+        function handleCSVImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const mode = document.querySelector('input[name="importMode"]:checked').value;
+            const reader = new FileReader();
+
+            reader.onload = async (e) => {
+                try {
+                    const rows = parseCSVText(e.target.result);
+                    if (rows.length < 2) {
+                        showToast('فایل CSV خالی است یا فرمت معتبری ندارد', 'error');
+                        return;
+                    }
+
+                    const headers = rows[0].map(h => h.trim().toLowerCase());
+                    const getIdx = (names) => headers.findIndex(h => names.includes(h));
+
+                    const idxId = getIdx(['id', 'شناسه']);
+                    const idxName = getIdx(['name', 'title', 'نام', 'نام وسیله', 'عنوان']);
+                    const idxCat = getIdx(['category', 'دسته‌بندی', 'دسته بندی']);
+                    const idxPrice = getIdx(['price', 'قیمت']);
+                    const idxCond = getIdx(['condition', 'وضعیت', 'وضعیت کالا']);
+                    const idxSale = getIdx(['salestatus', 'sale_status', 'وضعیت فروش']);
+                    const idxDesc = getIdx(['description', 'توضیحات']);
+                    const idxDate = getIdx(['createdat', 'date', 'تاریخ']);
+                    const idxImg = getIdx(['image', 'img', 'تصویر', 'عکس']);
+
+                    if (idxName === -1) {
+                        showToast('ستون نام وسیله (name) در فایل CSV پیدا نشد', 'error');
+                        return;
+                    }
+
+                    if (mode === 'replace') {
+                        await clearAllItemsInDB();
+                    }
+
+                    let importedCount = 0;
+                    for (let i = 1; i < rows.length; i++) {
+                        const r = rows[i];
+                        const name = (r[idxName] || '').trim();
+                        if (!name) continue;
+
+                        const rawSale = idxSale !== -1 ? (r[idxSale] || '').trim().toLowerCase() : '';
+                        const saleStatus = (rawSale === 'sold' || rawSale === 'فروخته‌شده' || rawSale === 'فروخته شده') ? 'sold' : 'for_sale';
+
+                        const item = {
+                            id: (mode === 'replace' && idxId !== -1 && r[idxId])
+                                ? r[idxId].trim()
+                                : 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                            name,
+                            category: idxCat !== -1 && r[idxCat] ? r[idxCat].trim() : 'متفرقه',
+                            price: idxPrice !== -1 ? (parseFloat(r[idxPrice]) || 0) : 0,
+                            condition: idxCond !== -1 && r[idxCond] ? r[idxCond].trim() : 'کارکرده سالم',
+                            saleStatus,
+                            description: idxDesc !== -1 && r[idxDesc] ? r[idxDesc].trim() : '',
+                            createdAt: idxDate !== -1 && r[idxDate] ? r[idxDate].trim() : new Date().toISOString(),
+                            image: idxImg !== -1 && r[idxImg] ? r[idxImg].trim() : ''
+                        };
+
+                        await saveItemToDB(item);
+                        importedCount++;
+                    }
+
+                    closeImportModal();
+                    await loadAndRender();
+                    showToast(`${importedCount} مورد با موفقیت از فایل CSV بارگذاری شد`, 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('خطا در خواندن فایل CSV', 'error');
+                }
+            };
+
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        /* =========================================================
+           توابع کمکی (Toast & Escape HTML)
+        ========================================================= */
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = type === 'success'
+                ? 'bg-emerald-600 text-white'
+                : type === 'error'
+                ? 'bg-rose-600 text-white'
+                : 'bg-slate-800 text-white';
+
+            toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 animate-fade-in`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
